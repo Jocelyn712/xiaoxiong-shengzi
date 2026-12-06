@@ -283,6 +283,29 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 @keyframes shine{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
 .chest{display:inline-block;animation:chest .9s cubic-bezier(.3,1.6,.5,1)}
 @keyframes chest{0%{transform:scale(.2) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.cele{position:relative;overflow:hidden}
+.cele .done{position:relative}
+.cele .rays{position:absolute;left:50%;top:120px;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(var(--honey) 0 7deg,transparent 7deg 20deg);opacity:0;transition:opacity .6s;
+  -webkit-mask-image:radial-gradient(circle,#000 0,transparent 62%);mask-image:radial-gradient(circle,#000 0,transparent 62%);animation:spin 16s linear infinite}
+.cele.open .rays{opacity:.3}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shake{display:inline-block;animation:boxShake .12s linear infinite}
+@keyframes boxShake{0%{transform:rotate(-9deg) scale(1)}50%{transform:rotate(9deg) scale(1.08)}100%{transform:rotate(-9deg) scale(1)}}
+.bigbadge{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-size:78px;line-height:1;margin:18px auto 0;
+  background:radial-gradient(circle at 34% 30%,#FFF6DC,var(--honey-soft) 55%,#F2C878);
+  animation:badgeIn 1.1s cubic-bezier(.3,1.5,.5,1) both,badgeGlow 2s ease-in-out 1.1s infinite}
+@keyframes badgeIn{0%{transform:scale(0) rotate(-540deg)}70%{transform:scale(1.25) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 0 8px var(--honey),0 0 0 13px rgba(0,0,0,.12),0 0 30px 10px rgba(224,154,46,.4)}50%{box-shadow:0 0 0 8px var(--honey),0 0 0 13px rgba(0,0,0,.12),0 0 64px 24px rgba(224,154,46,.75)}}
+.getline{margin:22px 0 2px!important;font-size:16px!important;font-weight:900;letter-spacing:.25em;color:var(--honey)!important}
+.badgerow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.badgerow span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--surface2);border:2px dashed var(--line);filter:grayscale(1);opacity:.4}
+.badgerow span.on{filter:none;opacity:1;border:2px solid var(--honey);background:var(--honey-soft)}
+.badgerow span.new{animation:newSlot .7s cubic-bezier(.3,1.6,.5,1) 1.2s both}
+@keyframes newSlot{0%{filter:grayscale(1);opacity:.4;transform:scale(1)}60%{transform:scale(1.5)}100%{filter:none;opacity:1;transform:scale(1)}}
+.medal.fresh b{animation:fresh 1.1s ease-in-out 4}
+.medal.fresh i::after{content:"・新";color:var(--honey);font-weight:900}
+@keyframes fresh{0%,100%{transform:scale(1)}50%{transform:scale(1.25);box-shadow:0 0 20px 6px rgba(224,154,46,.7)}}
 .foot{color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
 /* 備份／還原：放在地圖最下面，不搶遊戲的注意力；超過 7 天沒備份才用警示色 */
 .bkbtn{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px auto 0;background:none;border:2px dashed var(--line);border-radius:14px;padding:10px 20px;font-size:14px;font-weight:900;color:var(--ink)}
@@ -1625,10 +1648,11 @@ function goMap(){
   var stars=FL.reduce(function(a,L){return a+LS(L.id).stars},0);
   shelf.innerHTML='<div class="fh"><b>我的寶物</b><span>徽章 '+got+' / '+FL.length+'　⭐ '+stars+' / '+FL.length*STAR_MAX+'</span></div>'+
     '<div class="medals">'+FL.map(function(L){
-      return '<span class="medal'+(LS(L.id).done?' on':'')+'"><b>'+L.icon+'</b><i>'+lname(L)+'徽章</i></span>'}).join('')+
+      return '<span class="medal'+(LS(L.id).done?' on':'')+(save.fresh===L.id?' fresh':'')+'"><b>'+L.icon+'</b><i>'+lname(L)+'徽章</i></span>'}).join('')+
     F.checks.map(function(cp){return '<span class="medal '+(cp.big?'big':'cup')+(save.cups[cp.id]?' on':'')+'"><b>🏆</b><i>'+cp.cup+'</i></span>'}).join('')+'</div>'+
     F.checks.filter(function(cp){return cp.prize&&save.cups[cp.id]}).map(function(cp){return '<p class="prize">🎁 '+cp.cup+'：'+esc(cp.prize)+'</p>'}).join('');
   mapEl.appendChild(shelf);
+  if(save.fresh){save.fresh=0;persist()}
   var bk=el('button','bkbtn'+(backupStale()?' warn':''),'💾 備份／還原進度<small>'+backupAgo()+'</small>');
   bk.addEventListener('click',openBackup);
   mapEl.appendChild(bk);
@@ -1812,21 +1836,34 @@ function openBackup(){
   done.appendChild(bClose);c.appendChild(done);
 }
 
+/* 過關：寶箱先搖一秒，然後打開、巨大的徽章轉著登場、後面有轉動的光芒、連放三波彩帶，
+   下面一排是這座森林的徽章收藏格，新的那一格最後才亮起來。回地圖時這枚徽章會閃幾下、標「新」。 */
 function lessonClear(L){
-  sfxFanfare();confetti(140);
   addHoney(CLEAR_HONEY);
+  save.fresh=L.id;persist();
   var opened=CHECKS.filter(function(cp){return cp.lessons.indexOf(L.id)>=0&&cpOpen(cp)&&!save.cups[cp.id]})[0];
-  var card=openModal();
-  card.appendChild(el('div','done',
-    '<div class="big"><span class="chest">🎁</span></div><h2>'+lname(L)+'過關！</h2>'+
-    '<p>小熊走到寶箱了！打開來看看：</p>'+
-    '<div class="loot"><span>'+L.icon+' '+lname(L)+'徽章</span><span>+'+CLEAR_HONEY+' 🍯</span></div>'+
-    (opened?'<p><b>'+cpRange(opened)+'都過關了！'+opened.icon+' '+opened.name+'的城堡打開了，<br>回地圖去挑戰，贏得'+opened.cup+'！</b></p>':
-      '<p>之後回來複習，一輪一題都沒錯可以拿 ⭐，<br>⭐ 越多，考驗的時候可以多帶愛心！</p>')));
-  setTimeout(function(){var c=$('.chest',card);if(c)c.textContent='🏅'},900);
-  var t=el('div','redo'),b=el('button','btn gold',opened?'去挑戰'+opened.name+' →':'太棒了！');
-  b.addEventListener('click',function(){closeModal();if(opened)goMap();else goBoard(L)});
-  t.appendChild(b);card.appendChild(t);focusIf(b);
+  var FL=L.F?L.F.lessons:[L],got=FL.filter(function(x){return LS(x.id).done}).length;
+  var card=openModal(),m=modal;card.classList.add('cele');
+  card.appendChild(el('div','rays'));
+  var box=el('div','done','<div class="big"><span class="shake">🎁</span></div><h2>寶箱打開中…</h2>');
+  card.appendChild(box);
+  [0,250,500,750].forEach(function(t){setTimeout(function(){if(modal===m)tone(330+t/4,0,0.1,0.08,'triangle')},t)});
+  setTimeout(function(){
+    if(modal!==m)return;
+    card.classList.add('open');
+    box.innerHTML='<div class="bigbadge">'+L.icon+'</div>'+
+      '<p class="getline">✦ 拿到新徽章 ✦</p><h2>'+lname(L)+'徽章</h2>'+
+      '<div class="badgerow">'+FL.map(function(x){return '<span class="'+(LS(x.id).done?'on':'')+(x===L?' new':'')+'">'+x.icon+'</span>'}).join('')+'</div>'+
+      '<p>徽章 <b>'+got+' / '+FL.length+'</b>'+(got===FL.length?'　全部收集完成！':'')+'</p>'+
+      '<div class="loot"><span>+'+CLEAR_HONEY+' 🍯</span></div>'+
+      (opened?'<p><b>'+cpRange(opened)+'都過關了！'+opened.icon+' '+opened.name+'的城堡打開了，<br>回地圖去挑戰，贏得'+opened.cup+'！</b></p>':
+        '<p>之後回來複習，一輪一題都沒錯可以拿 ⭐，<br>⭐ 越多，考驗的時候可以多帶愛心！</p>');
+    sfxFanfare();
+    confetti(170);setTimeout(function(){confetti(130)},550);setTimeout(function(){confetti(170)},1150);
+    var t=el('div','redo'),b=el('button','btn gold',opened?'去挑戰'+opened.name+' →':'太棒了！');
+    b.addEventListener('click',function(){closeModal();if(opened)goMap();else goBoard(L)});
+    t.appendChild(b);box.appendChild(t);focusIf(b);
+  },1000);
 }
 
 /* ---------- 出題 ---------- */
