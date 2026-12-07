@@ -469,12 +469,12 @@ var LESSONS2=[
  {c:'筆',z:'ㄅㄧˇ',w:'彩＿',wz:'ㄘㄞˇ ㄅㄧˇ',t:'有很多顏色、用來畫畫的筆',o:['比','筷','畢']},
  {c:'打',z:'ㄉㄚˇ',w:'＿扮',wz:'ㄉㄚˇ ㄅㄢˋ',t:'穿衣服、梳頭髮，把自己弄漂亮',o:['汀','訂','丁']},
  {c:'扮',z:'ㄅㄢˋ',w:'打＿',wz:'ㄉㄚˇ ㄅㄢˋ',t:'把自己弄得漂漂亮亮',o:['份','拌','伴']},
- {c:'樣',z:'ㄧㄤˋ',w:'模＿',wz:'ㄇㄨˊ ㄧㄤˋ',t:'長的樣子',o:['羊','洋','楊']},
+ {c:'樣',z:'ㄧㄤˋ',w:'模＿',wz:'ㄇㄛˊ ㄧㄤˋ',t:'長的樣子',o:['羊','洋','楊']},
  {c:'越',z:'ㄩㄝˋ',w:'＿過',wz:'ㄩㄝˋ ㄍㄨㄛˋ',t:'從上面跨過去',o:['趙','起','赴']},
  {c:'美',z:'ㄇㄟˇ',w:'＿麗',wz:'ㄇㄟˇ ㄌㄧˋ',t:'很好看、很漂亮',o:['羊','差','姜']},
  {c:'麗',z:'ㄌㄧˋ',w:'美＿',wz:'ㄇㄟˇ ㄌㄧˋ',t:'很好看、很漂亮',o:['鹿','麓','驪']},
  {c:'牆',z:'ㄑㄧㄤˊ',w:'＿壁',wz:'ㄑㄧㄤˊ ㄅㄧˋ',t:'圍住房子四周的那一面',o:['將','醬','強'],read:1},
- {c:'模',z:'ㄇㄨˊ',w:'＿樣',wz:'ㄇㄨˊ ㄧㄤˋ',t:'長的樣子',o:['摸','漠','膜'],read:1}
+ {c:'模',z:'ㄇㄛˊ',w:'＿樣',wz:'ㄇㄛˊ ㄧㄤˋ',t:'長的樣子',o:['摸','漠','膜'],read:1}
  ],
  words:[
  {w:'叔叔',z:'ㄕㄨˊ ˙ㄕㄨ',s:'巷口的＿＿每天都在賣早餐。',
@@ -489,8 +489,8 @@ var LESSONS2=[
   sz:'ㄨㄛˇ ㄩㄥˋ ㄘㄞˇ ㄅㄧˇ ㄏㄨㄚˋ ˙ㄌㄜ ㄧ ㄉㄠˋ ㄘㄞˇ ㄏㄨㄥˊ'},
  {w:'打扮',z:'ㄉㄚˇ ㄅㄢˋ',s:'姊姊把自己＿＿成小公主。',
   sz:'ㄐㄧㄝˇ ˙ㄐㄧㄝ ㄅㄚˇ ㄗˋ ㄐㄧˇ ㄉㄚˇ ㄅㄢˋ ㄔㄥˊ ㄒㄧㄠˇ ㄍㄨㄥ ㄓㄨˇ'},
- {w:'模樣',z:'ㄇㄨˊ ㄧㄤˋ',s:'小貓睡覺的＿＿好可愛。',
-  sz:'ㄒㄧㄠˇ ㄇㄠ ㄕㄨㄟˋ ㄐㄧㄠˋ ˙ㄉㄜ ㄇㄨˊ ㄧㄤˋ ㄏㄠˇ ㄎㄜˇ ㄞˋ'},
+ {w:'模樣',z:'ㄇㄛˊ ㄧㄤˋ',s:'小貓睡覺的＿＿好可愛。',
+  sz:'ㄒㄧㄠˇ ㄇㄠ ㄕㄨㄟˋ ㄐㄧㄠˋ ˙ㄉㄜ ㄇㄛˊ ㄧㄤˋ ㄏㄠˇ ㄎㄜˇ ㄞˋ'},
  {w:'美麗',z:'ㄇㄟˇ ㄌㄧˋ',s:'春天的花園好＿＿。',
   sz:'ㄔㄨㄣ ㄊㄧㄢ ˙ㄉㄜ ㄏㄨㄚ ㄩㄢˊ ㄏㄠˇ ㄇㄟˇ ㄌㄧˋ'}
  ]},
@@ -1565,7 +1565,7 @@ var CLEAR_HONEY=20;   /* 走到寶箱的獎勵 */
    🌿 過關的課 3 天沒回來會長草，回來玩一輪就除草，送蜂蜜。 */
 var STAR_MAX=3, STALE_DAYS=3, WEED_HONEY=10;
 /* 鼓勵學新的、不要一直重玩會的：
-   還沒答對過的字詞（新字）先看「新字卡」再作答，選項變少；第一次答對蜂蜜 ×2。
+   還沒答對過的字詞（新字）選項變少，第一次答對蜂蜜 ×2；新字卡只在第一次遇到這個字詞時跳一次（記在存檔的 seen）。
    已經拿過獎盃的考驗再挑戰，每題不給蜂蜜，通過只送 REPLAY_HONEY。 */
 var NEW_X=2, REPLAY_HONEY=5;
 /* 每座森林有自己的城堡（考驗），各三顆愛心；big:1 是最後的大考驗。
@@ -1675,7 +1675,7 @@ LESSONS.forEach(function(L){
 
 /* ---------- 存檔 ---------- */
 var KEY='xiaoxiong-v1';
-function blankSave(){return{honey:0,muted:false,L:{},weak:{},cups:{},friends:[],walker:'🐻',hats:[],hat:'',park:[],forest:'g2',recent:{},lastBackup:''}}
+function blankSave(){return{honey:0,muted:false,L:{},weak:{},cups:{},friends:[],walker:'🐻',hats:[],hat:'',park:[],forest:'g2',recent:{},seen:{},lastBackup:''}}
 /* 只留商店裡真的有的東西，也去掉重複 */
 function known(list,a){return Array.isArray(a)?a.filter(function(e,i){return a.indexOf(e)===i&&list.some(function(f){return f[0]===e})}):[]}
 /* 把任何來源（瀏覽器存檔、貼上的存檔碼）的資料清洗成一份合法存檔：壞的欄位直接丟掉，不會讓遊戲壞掉 */
@@ -1695,6 +1695,7 @@ function applySave(p){
   if(FORESTS.some(function(F){return F.id===p.forest}))s.forest=p.forest;
   if(p.recent&&typeof p.recent==='object')CHECKS.forEach(function(cp){var r=p.recent[cp.id];
     if(Array.isArray(r))s.recent[cp.id]=r.filter(function(k){return typeof k==='string'&&ITEMS[k]})});
+  if(p.seen&&typeof p.seen==='object')Object.keys(p.seen).forEach(function(k){if(ITEMS[k])s.seen[k]=1});
   if(typeof p.lastBackup==='string')s.lastBackup=p.lastBackup;
   return s;
 }
@@ -2181,7 +2182,7 @@ function testSet(cp){
 }
 
 function startQuiz(mode,L,cp){
-  G={mode:mode,L:L||null,cp:cp||null,qs:[],i:0,gain:0,steps:0,retry:[],round:0,missed:{},hearts:HEARTS,right:0,firstMiss:0,taught:{}};
+  G={mode:mode,L:L||null,cp:cp||null,qs:[],i:0,gain:0,steps:0,retry:[],round:0,missed:{},hearts:HEARTS,right:0,firstMiss:0};
   if(mode==='test')G.replay=!!save.cups[cp.id];   /* 已經拿過這座城堡的獎盃 */
   if(mode==='test'){G.hearts=G.maxHearts=HEARTS+bonusHearts(cp);G.intro=true}
   else{G.review=LS(L.id).done;G.weedy=stale(L)}
@@ -2209,7 +2210,7 @@ function render(){
     return finish();
   }
   var q=G.qs[G.i];
-  if(isNew(q)&&G.taught[q.key]!==G.round){G.taught[q.key]=G.round;return renderLearn(q)}   /* 新字先看一次再作答 */
+  if(isNew(q)&&!save.seen[q.key]){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
   if(q.type==='pick')renderPick(q);else renderBuild(q);
 }
 
