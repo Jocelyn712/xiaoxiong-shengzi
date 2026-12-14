@@ -2210,11 +2210,14 @@ function render(){
     return finish();
   }
   var q=G.qs[G.i];
-  if(isNew(q)&&!save.seen[q.key]){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
+  if(isNew(q)&&!save.seen[q.key]&&!noCard(q.L)){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
   if(q.type==='pick')renderPick(q);else renderBuild(q);
 }
 
 /* ---------- 新字卡：還沒答對過的字詞，先看、先聽，再作答 ---------- */
+/* 不跳新字卡的課：二年級第七～十二課（家長指定）。這幾課的新字照樣選項變少、第一次答對蜂蜜 ×2 */
+var NO_CARD={g2:[7,8,9,10,11,12]};
+function noCard(L){return (NO_CARD[L.F.id]||[]).indexOf(L.id)>=0}
 function isNew(q){return G.mode!=='test'&&!LS(q.L.id).ok[q.key]}
 var VOICE=null;
 function speak(text){
