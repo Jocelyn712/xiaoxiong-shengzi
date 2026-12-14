@@ -259,6 +259,16 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 .learn .qhint{text-align:center;font-size:16px}
 .learn .redo{margin-top:18px}
 .newchip{display:inline-block;margin-left:6px;background:var(--honey-soft);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900;vertical-align:middle}
+.opts.three{grid-template-columns:repeat(3,1fr);max-width:420px;margin-left:auto;margin-right:auto}
+.fixs{gap:12px 8px}
+.fixs .fc{border:2px solid var(--line);background:var(--surface2);border-radius:12px;padding:4px 5px;font-size:1em;color:var(--ink);transition:transform .12s,background .12s}
+.fixs .fc:disabled{cursor:default}
+.fixs .fc.caught{border-color:var(--honey);background:var(--honey-soft);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.fixs .fc.caught .zb-c{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--honey)}
+.fixs .fc.missed{animation:shake .4s}
+.fixs .fc.fixed{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.fixstep{margin:14px 0 0;font-size:16px;font-weight:900;text-align:center}
+@media (max-width:420px){.fixs{font-size:26px;gap:10px 6px}}
 .opts.two{grid-template-columns:repeat(2,1fr);max-width:320px;margin-left:auto;margin-right:auto}
 .stepchip{display:inline-block;margin-left:6px;background:var(--surface);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900;vertical-align:middle}
 @keyframes grow{0%{transform:scale(0) translateY(8px)}100%{transform:scale(1) translateY(0)}}
@@ -1571,22 +1581,85 @@ var NEW_X=2, REPLAY_HONEY=5;
 /* 每座森林有自己的城堡（考驗），各三顆愛心；big:1 是最後的大考驗。
    prize 先留空就不會顯示獎品；想好了再填，例如 prize:'兩張打電動時間兌換券'
    城堡 id 是存檔用的，不要改（二年級的 mid、final 是舊存檔就有的） */
+/* ---------- 改錯字（第三關） ----------
+   用圈詞的例句出題：把圈詞裡的一個生字換成容易寫錯的字，先點出錯字，再選出正確的字。
+   '課 id:圈詞':[錯字在圈詞裡的位置（從 0 算）, 錯字, 另外兩個選項]
+   錯字和選項都挑過：換進去不會變成別的真詞（例如不用「白手」「大家」「拖鞋」）。
+   「牠們」「它們」「她們」不出（他、她、它、牠都對得上，只差意思）。 */
+var FIX={
+'1:學年':[1,'午','平','半'],'1:希望':[0,'稀','帝','西'],'1:位子':[0,'住','立','泣'],'1:課本':[1,'木','未','末'],'1:淡淡':[0,'炎','蛋','毯'],'1:書香':[0,'畫','晝','筆'],
+'1:老師':[0,'考','孝','者'],'1:以前':[0,'已','似','比'],'1:大聲':[1,'聽','耶','整'],'1:成為':[1,'偽','烏','馬'],'1:故事':[0,'固','姑','估'],'1:用力':[0,'甩','月','冊'],
+'1:現在':[0,'規','視','覺'],
+'2:早餐':[1,'殘','慘','燦'],'2:全家':[0,'金','余','舍'],'2:番茄':[0,'翻','播','審'],'2:輪子':[0,'論','倫','輸'],'2:起司':[1,'詞','可','同'],'2:吐司':[0,'肚','吋','吃'],
+'2:四四方方':[2,'房','万','放'],'2:城堡':[0,'成','誠','域'],'2:接著':[0,'街','妾','結'],'2:番茄醬':[1,'加','架','伽'],'2:笑臉':[1,'險','檢','驗'],
+'3:叔叔':[0,'淑','督','椒'],'3:捧花':[0,'棒','俸','碰'],'3:蝴蝶':[0,'湖','糊','葫'],'3:新娘':[1,'良','狼','朗'],'3:彩筆':[1,'比','筷','畢'],'3:打扮':[0,'丁','汀','訂'],
+'3:模樣':[1,'洋','羊','楊'],'3:美麗':[0,'羊','差','姜'],
+'4:運動會':[0,'軍','渾','韻'],'4:熱鬧':[0,'熟','勢','執'],'4:大會舞':[2,'無','午','武'],'4:笑容':[1,'溶','客','蓉'],'4:跑步':[1,'少','涉','布'],'4:比賽':[1,'塞','寒','賓'],
+'4:汗水':[0,'旱','肝','杆'],'4:協力':[0,'斜','脅','鞋'],'4:拔河':[1,'何','荷','可'],'4:力氣':[1,'汽','器','乞'],'4:最後':[0,'取','罪','嘴'],
+'5:家鄉':[1,'香','響','卿'],'5:越南':[1,'男','楠','喃'],'5:暑假':[0,'署','薯','者'],'5:碗公':[0,'腕','婉','豌'],'5:划船':[0,'畫','化','滑'],'5:轉動':[0,'專','磚','輛'],
+'5:一邊':[1,'逼','編','扁'],'5:叫好':[0,'糾','吼','加'],'5:原本':[0,'源','願','厚'],'5:近海':[0,'進','斤','折'],'5:捕魚':[0,'補','浦','哺'],'5:活動':[0,'話','括','舌'],
+'5:認識':[1,'職','織','說'],
+'6:小鎮':[1,'陣','真','慎'],'6:因此':[0,'困','固','回'],'6:走進':[1,'准','淮','推'],'6:金黃色':[2,'巴','包','邑'],'6:可愛':[1,'受','憂','曖'],'6:風乾':[1,'幹','趕','肝'],
+'6:遊客':[1,'各','容','落'],'6:親朋好友':[0,'新','視','觀'],'6:如意':[0,'奴','妞','知'],
+'7:衣裳':[0,'依','表','哀'],'7:簡單':[0,'間','節','筒'],'7:聰明':[0,'蔥','總','窗'],'7:大臣':[1,'陳','巨','匠'],'7:不敢':[1,'感','取','趕'],'7:東西':[0,'冬','車','束'],
+'7:慌張':[0,'荒','謊','忙'],'7:一直':[1,'值','真','植'],'7:大街':[1,'佳','行','鞋'],'7:滿街':[0,'慢','兩','漫'],'7:左思右想':[1,'恩','細','怎'],
+'8:口渴':[1,'喝','揭','遏'],'8:烏鴉':[0,'鳥','馬','焉'],'8:瓶子':[0,'拼','並','餅'],'8:方法':[1,'去','活','注'],'8:森林':[0,'焚','淋','本'],'8:動物':[1,'牧','特','牛'],
+'8:旅行':[0,'族','旋','旗'],'8:中午':[1,'牛','千','干'],'8:許多':[0,'計','訴','話'],'8:石頭':[0,'右','古','后'],'8:難道':[0,'漢','歡','觀'],'8:但是':[0,'旦','坦','住'],
+'9:大象':[1,'像','相','兔'],'9:曹操':[1,'澡','燥','噪'],'9:粗大':[0,'組','租','姐'],'9:柱子':[0,'注','住','往'],'9:部分':[0,'陪','倍','都'],'9:搖頭':[0,'謠','遙','採'],
+'9:首先':[0,'手','道','自'],'9:下沉':[1,'陳','況','沙'],'9:多少':[1,'小','吵','步'],'9:然後':[0,'燃','照','熱'],'9:年紀':[1,'記','起','紅'],'9:竟然':[0,'境','鏡','章'],
+'10:雪梨':[0,'雷','電','雲'],'10:冬天':[0,'東','各','條'],'10:臺灣':[0,'室','堂','壹'],'10:季節':[0,'紀','李','秀'],'10:相反':[0,'箱','想','根'],'10:煙火':[0,'因','炒','姻'],
+'10:等待':[1,'特','侍','持'],'10:綻放':[0,'站','定','綠'],'10:雖然':[0,'誰','難','雞'],'10:春節':[0,'奏','看','泰'],'10:年貨':[1,'貸','袋','費'],'10:期待':[0,'其','棋','欺'],
+'10:年夜飯':[1,'液','衣','交'],
+'11:面具':[1,'真','且','貝'],'11:舞者':[1,'著','老','考'],'11:海洋':[1,'羊','祥','詳'],'11:寒冷':[0,'塞','賽','寨'],'11:北方':[0,'背','化','兆'],'11:沙子':[0,'炒','妙','吵'],
+'11:著急':[1,'忽','念','怎'],'11:衣服':[1,'報','朋','腹'],'11:翅膀':[0,'枝','支','羽'],'11:充滿':[0,'衝','允','克'],'11:思念':[1,'今','含','忽'],
+'12:圓鼓鼓':[1,'喜','古','故'],'12:熱絡':[1,'落','路','給'],'12:聊天':[0,'柳','聯','卵'],'12:欣喜':[0,'新','砍','吹'],'12:發現':[0,'登','法','髮'],'12:居然':[0,'局','屋','巨'],
+'12:冒煙':[0,'帽','冊','胃'],'12:笑咪咪':[1,'迷','米','味'],'12:幸福':[0,'辛','杏','興'],'12:團聚':[0,'圓','園','國'],'12:愉快':[0,'偷','輸','俞'],'12:火鍋':[1,'過','禍','渦'],
+'12:美妙':[1,'秒','沙','炒'],
+'a1:拍手':[0,'怕','伯','柏'],'a1:左右':[0,'友','在','坐'],'a1:上上下下':[0,'土','止','工'],
+'a2:一個':[1,'固','哥','歌'],'a2:啊哈':[0,'呵','可','何'],
+'a3:秋千':[0,'秒','球','和'],'a3:陪伴':[0,'培','部','倍'],'a3:高山':[0,'亮','京','告'],'a3:我們':[1,'門','悶','問'],'a3:好朋友':[1,'明','用','棚'],
+'a4:上課':[1,'棵','顆','果'],'a4:拉手':[0,'垃','啦','位'],'a4:青蛙':[0,'清','晴','情'],'a4:開心':[0,'間','門','閉'],
+'a5:什麼':[0,'十','汁','神'],'a5:不同':[0,'布','下','木'],'a5:早晚':[0,'草','找','旱'],'a5:王子':[0,'玉','土','汪'],'a5:主人':[0,'王','注','柱'],
+'a6:長短':[0,'常','張','腸'],'a6:白花':[0,'自','拍','伯'],'a6:紅花':[0,'虹','江','工'],'a6:方向':[1,'象','同','回'],'a6:說話':[0,'脫','讀','設'],'a6:從頭':[0,'徒','聰','蟲'],
+'b1:必要':[1,'耍','腰','安'],'b1:天空':[0,'夫','大','田'],'b1:白雲':[1,'運','雷','魂'],'b1:花草':[1,'早','吵','卓'],'b1:先生':[0,'仙','光','洗'],'b1:再見':[0,'在','更','西'],
+'b1:出去':[1,'丟','法','趣'],'b1:靜靜的':[0,'淨','青','睛'],
+'b2:花園':[1,'圓','遠','團'],'b2:沒有':[0,'梅','投','役'],'b2:正好':[0,'止','五','整'],'b2:輕快':[0,'清','青','經'],'b2:新芽':[0,'心','親','辛'],'b2:身上':[0,'申','射','深'],
+'b2:香味':[0,'相','秀','季'],
+'b3:媽媽':[0,'嗎','馬','碼'],'b3:開始':[1,'使','治','史'],'b3:再來':[1,'米','夾','未'],'b3:重要':[0,'童','動','里'],'b3:長短':[1,'段','矮','豆'],'b3:一陣':[1,'陳','陪','除'],
+'b3:過後':[0,'鍋','國','道'],'b3:好吃':[1,'吹','乞','池'],'b3:青菜':[1,'采','彩','睬'],'b3:就是':[0,'舊','京','救'],'b3:上桌':[1,'卓','桃','果'],'b3:音樂會':[0,'因','意','暗'],
+'b4:脫鞋':[0,'說','托','悅'],'b4:回家':[0,'會','因','囚'],'b4:手把':[1,'吧','爬','巴'],'b4:爸爸':[0,'巴','吧','色'],'b4:靠近':[0,'告','非','考'],'b4:見聞':[0,'件','貝','現'],
+'b4:就像':[1,'象','向','橡'],'b4:港口':[0,'洪','剛','講'],'b4:享受':[0,'想','京','亭'],'b4:溫暖':[0,'湯','穩','渴'],
+'b5:種子':[0,'重','鐘','動'],'b5:問路':[0,'間','聞','悶'],'b5:需要':[0,'雪','雷','雲'],'b5:於是':[0,'魚','放','施'],'b5:澆水':[0,'繞','教','曉'],'b5:陽光':[0,'楊','場','洋'],
+'b5:放下':[0,'方','房','旅'],'b5:院子':[0,'完','遠','怨'],'b5:外公':[1,'工','松','攻'],'b5:說話':[1,'畫','活','舌'],'b5:陪伴':[1,'半','拌','胖'],
+'b6:奶奶':[0,'乃','扔','奴'],'b6:跟班':[0,'根','很','眼'],'b6:起床':[1,'窗','麻','店'],'b6:弟弟':[0,'第','帝','梯'],'b6:喜歡':[0,'洗','善','吉'],'b6:家家酒':[2,'久','洒','九'],
+'b7:作夢':[0,'坐','昨','怎'],'b7:躺下':[0,'湯','身','糖'],'b7:自己':[0,'目','白','字'],'b7:變成':[0,'便','邊','戀'],'b7:棉花糖':[0,'眠','綿','錦'],
+'b8:妹妹':[0,'味','妙','昧'],'b8:遊戲':[0,'油','由','郵'],'b8:落下':[0,'路','洛','格'],'b8:水面':[1,'而','西','百'],'b8:魚缸':[0,'漁','角','魯'],'b8:金魚':[0,'今','針','鈴'],
+'b9:彩虹':[0,'採','菜','踩'],'b9:太陽':[0,'大','犬','天'],'b9:國王':[0,'圖','園','團'],'b9:洗淨':[0,'先','西','喜'],'b9:馬路':[0,'媽','罵','鳥'],'b9:葉子':[0,'頁','菜','華'],
+'b9:送禮':[0,'宋','關','迷'],'b9:大掃除':[1,'婦','嫂','歸'],'b9:高高低低':[2,'底','氏','抵'],
+'b10:草地':[1,'池','他','也'],'b10:變化':[1,'花','代','比'],'b10:有趣':[1,'取','去','起'],'b10:長線':[1,'現','綠','泉'],'b10:風箏':[0,'楓','鳳','封'],'b10:升高':[0,'生','井','聲'],
+'b10:神奇':[0,'申','伸','深'],'b10:跑跑跳跳':[0,'抱','泡','包'],'b10:說說笑笑':[2,'校','竹','突'],
+'b11:生日':[0,'牛','星','先'],'b11:今天':[0,'令','金','念'],'b11:記得':[0,'紀','己','計'],'b11:時間':[0,'詩','持','寺'],'b11:放學':[1,'覺','雪','字'],'b11:收到':[0,'手','改','叔'],
+'b11:祝福':[0,'住','視','兄'],'b11:謝謝':[0,'寫','射','鞋'],'b11:第一次':[0,'弟','地','笛'],
+'b12:想法':[0,'相','箱','像'],'b12:路燈':[1,'登','等','證'],'b12:前面':[0,'錢','首','剪'],'b12:一點':[1,'黑','店','典'],'b12:一半':[1,'伴','羊','平'],'b12:清楚':[0,'情','請','晴'],
+'b12:休息':[0,'修','林','什'],'b12:幫忙':[0,'邦','綁','常'],'b12:加油':[0,'家','架','如'],'b12:慢跑':[0,'漫','饅','滿'],'b12:一會兒':[2,'見','元','光']
+};
+
 var FORESTS=[
   {id:'g2',tab:'🌲 二年級',name:'二年級森林',ver:'康軒版 二上 ‧ 第一～十二課',lessons:LESSONS2,
    intro:'答對一題，小熊就往前走一步。走完每一課的小路打開寶箱，<br>第六課後有前六課考驗、第九課後有小考驗，最後到城堡挑戰大考驗！',
    src:'生字與圈詞取自教育部教育百科「生字詞彙表」115 學年度・二年級・國語・康軒版',
    checks:[
-    {id:'g2a',after:6,lessons:[1,2,3,4,5,6],name:'前六課考驗',cup:'前六課獎盃',icon:'🏯',pick:9,build:6,honey:30,prize:''},
-    {id:'mid',after:9,lessons:[7,8,9],name:'小考驗',cup:'小獎盃',icon:'🏯',pick:9,build:6,honey:30,prize:''},
-    {id:'final',after:12,lessons:[7,8,9,10,11,12],name:'大考驗',cup:'大獎盃',icon:'🏰',pick:12,build:8,honey:60,prize:'',big:1}]},
+    {id:'g2a',after:6,lessons:[1,2,3,4,5,6],name:'前六課考驗',cup:'前六課獎盃',icon:'🏯',pick:7,build:5,fix:3,honey:30,prize:''},
+    {id:'mid',after:9,lessons:[7,8,9],name:'小考驗',cup:'小獎盃',icon:'🏯',pick:7,build:5,fix:3,honey:30,prize:''},
+    {id:'final',after:12,lessons:[7,8,9,10,11,12],name:'大考驗',cup:'大獎盃',icon:'🏰',pick:10,build:6,fix:4,honey:60,prize:'',big:1}]},
   {id:'g1',tab:'🌳 一年級',name:'一年級森林',ver:'康軒版 一上・一下 ‧ 複習',lessons:LESSONS1,
    intro:'一年級學過的字，回來複習一下！<br>一上走完有一上考驗，一下第六課後有小考驗，最後挑戰一年級大考驗！',
    src:'生字與圈詞取自教育部教育百科「生字詞彙表」一年級・國語・康軒版（一上 112 學年度、一下 111 學年度）',
    checks:[
-    {id:'g1a',after:'a6',lessons:['a1','a2','a3','a4','a5','a6'],name:'一上考驗',cup:'一上獎盃',icon:'🏯',pick:9,build:6,honey:30,prize:''},
-    {id:'g1b',after:'b6',lessons:['b1','b2','b3','b4','b5','b6'],name:'一下小考驗',cup:'一下小獎盃',icon:'🏯',pick:9,build:6,honey:30,prize:''},
+    {id:'g1a',after:'a6',lessons:['a1','a2','a3','a4','a5','a6'],name:'一上考驗',cup:'一上獎盃',icon:'🏯',pick:7,build:5,fix:3,honey:30,prize:''},
+    {id:'g1b',after:'b6',lessons:['b1','b2','b3','b4','b5','b6'],name:'一下小考驗',cup:'一下小獎盃',icon:'🏯',pick:7,build:5,fix:3,honey:30,prize:''},
     {id:'g1c',after:'b12',lessons:['a1','a2','a3','a4','a5','a6','b1','b2','b3','b4','b5','b6','b7','b8','b9','b10','b11','b12'],
-     range:'一年級全部 18 課',name:'一年級大考驗',cup:'一年級大獎盃',icon:'🏰',pick:12,build:8,honey:60,prize:'',big:1}]}
+     range:'一年級全部 18 課',name:'一年級大考驗',cup:'一年級大獎盃',icon:'🏰',pick:10,build:6,fix:4,honey:60,prize:'',big:1}]}
 ];
 var LESSONS=[],CHECKS=[];   /* 所有森林的課和城堡 */
 FORESTS.forEach(function(F){
@@ -1653,7 +1726,7 @@ function zbWord(w,z){
   var zs=String(z).split(/\s+/);
   return w.split('').map(function(c,i){return zb(esc(c),zs[i]||'')}).join('');
 }
-function itemZb(q){return q.type==='build'?zbWord(q.x.w,q.x.z):zb(esc(q.x.c),q.x.z)}
+function itemZb(q){return q.type!=='pick'?zbWord(q.x.w,q.x.z):zb(esc(q.x.c),q.x.z)}
 var PUNC='，。？！、；：「」';
 function sentence(x){
   var zs=String(x.sz||'').split(/\s+/),k=0,html='';
@@ -1671,7 +1744,11 @@ LESSONS.forEach(function(L){
   BYID[L.id]=L;
   L.chars.forEach(function(x){var k=L.id+':'+x.c;ITEMS[k]={key:k,L:L,x:x,type:'pick'}});
   L.words.forEach(function(x){var k=L.id+':'+x.w;ITEMS[k]={key:k,L:L,x:x,type:'build'}});
+  L.fixes=[];
+  L.words.forEach(function(x){var f=FIX[L.id+':'+x.w];if(!f)return;
+    var k=L.id+':fix:'+x.w;ITEMS[k]={key:k,L:L,x:x,f:f,type:'fix'};L.fixes.push(ITEMS[k])});
 });
+var MODE_NAME={pick:'第一關　找字',build:'第二關　拼圈詞',fix:'第三關　改錯字'};
 
 /* ---------- 存檔 ---------- */
 var KEY='xiaoxiong-v1';
@@ -1981,7 +2058,8 @@ function goBoard(L){
   boardEl.appendChild(card);
 
   var modes=el('div','modes');
-  [['pick','🔍','第一關　找字','看注音，挑出正確的字'],['build','🧩','第二關　拼圈詞','把字塊拖進格子，拼成圈詞']].forEach(function(m){
+  [['pick','🔍','第一關　找字','看注音，挑出正確的字'],['build','🧩','第二關　拼圈詞','把字塊拖進格子，拼成圈詞'],['fix','✏️','第三關　改錯字','找出句子裡寫錯的字，改成對的']].forEach(function(m){
+    if(m[0]==='fix'&&!L.fixes.length)return;
     var b=el('button','mode','<span class="ico">'+m[1]+'</span><span class="d"><span class="t">'+m[2]+'</span>'+m[3]+'</span><span class="go">›</span>');
     b.addEventListener('click',function(){startQuiz(m[0],L)});
     modes.appendChild(b);
@@ -2153,7 +2231,7 @@ function lessonClear(L){
 /* ---------- 出題 ---------- */
 function lessonSet(L,type){
   var st=LS(L.id);
-  var items=(type==='pick'?L.chars.map(function(x){return ITEMS[L.id+':'+x.c]}):L.words.map(function(x){return ITEMS[L.id+':'+x.w]}));
+  var items=type==='fix'?L.fixes:(type==='pick'?L.chars.map(function(x){return ITEMS[L.id+':'+x.c]}):L.words.map(function(x){return ITEMS[L.id+':'+x.w]}));
   /* 還沒答對過的先出，所有題目輪流出現 */
   return shuffle(items).sort(function(a,b){return (st.ok[a.key]|0)-(st.ok[b.key]|0)}).slice(0,PER_ROUND);
 }
@@ -2168,7 +2246,7 @@ function testSet(cp){
   function free(q){return !(q.type==='pick'&&usedC[q.x.c])&&!usedW[itemWord(q)]}
   function mark(q){if(q.type==='pick')usedC[q.x.c]=1;usedW[itemWord(q)]=1;out.push(q)}
   function byRecent(a,b){return (recent[a.key]|0)-(recent[b.key]|0)}
-  [['pick',cp.pick],['build',cp.build]].forEach(function(t){
+  [['pick',cp.pick],['build',cp.build],['fix',cp.fix||0]].forEach(function(t){
     var type=t[0],n=t[1],got=0;
     var all=Object.keys(ITEMS).map(function(k){return ITEMS[k]}).filter(function(q){return q.type===type&&cp.lessons.indexOf(q.L.id)>=0});
     shuffle(all.filter(function(q){return save.weak[q.key]})).sort(byRecent)
@@ -2186,7 +2264,7 @@ function startQuiz(mode,L,cp){
   if(mode==='test')G.replay=!!save.cups[cp.id];   /* 已經拿過這座城堡的獎盃 */
   if(mode==='test'){G.hearts=G.maxHearts=HEARTS+bonusHearts(cp);G.intro=true}
   else{G.review=LS(L.id).done;G.weedy=stale(L)}
-  var title=mode==='test'?cp.icon+' '+cp.name:(mode==='pick'?'第一關　找字':'第二關　拼圈詞');
+  var title=mode==='test'?cp.icon+' '+cp.name:MODE_NAME[mode];
   show('stage',title,mode==='test'?goMap:function(){goBoard(L)},mode==='test'?'‹ 地圖':'‹ 小路');
   G.mode=mode;
   G.qs=mode==='test'?testSet(cp):lessonSet(L,mode);
@@ -2210,8 +2288,8 @@ function render(){
     return finish();
   }
   var q=G.qs[G.i];
-  if(isNew(q)&&!save.seen[q.key]&&!noCard(q.L)){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
-  if(q.type==='pick')renderPick(q);else renderBuild(q);
+  if(q.type!=='fix'&&isNew(q)&&!save.seen[q.key]&&!noCard(q.L)){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
+  if(q.type==='pick')renderPick(q);else if(q.type==='fix')renderFix(q);else renderBuild(q);
 }
 
 /* ---------- 新字卡：還沒答對過的字詞，先看、先聽，再作答 ---------- */
@@ -2260,7 +2338,7 @@ function renderLearn(q){
 function roundBreak(){
   var items=shuffle(G.retry);
   G.retry=[];G.round++;G.qs=items;G.i=0;setBar();
-  topTitle.textContent=(G.mode==='pick'?'第一關　找字':'第二關　拼圈詞')+'　🔁 再練一次';
+  topTitle.textContent=MODE_NAME[G.mode]+'　🔁 再練一次';
   stage.innerHTML='';
   var card=el('div','card done');
   card.appendChild(el('div','big','🔁'));
@@ -2276,7 +2354,7 @@ function roundBreak(){
 function qtag(q){
   var n='第 '+(G.i+1)+' / '+G.qs.length+' 題';
   if(G.mode==='test')return el('span','qtag final',G.cp.icon+' '+G.cp.name+'　'+lname(q.L)+'　'+n);
-  return el('span','qtag',(G.round?'🔁 複習　':'')+(isNew(q)?'🌱 ':'')+(q.type==='build'?'圈詞':q.x.read?'認讀字':'生字')+'　'+n);
+  return el('span','qtag',(G.round?'🔁 複習　':'')+(isNew(q)?'🌱 ':'')+(q.type==='fix'?'改錯字':q.type==='build'?'圈詞':q.x.read?'認讀字':'生字')+'　'+n);
 }
 function stepChip(q){return G.mode!=='test'&&!LS(q.L.id).done?'<span class="stepchip">🐾 +1 步</span>':''}
 
@@ -2347,6 +2425,63 @@ function renderPick(q){
   stage.appendChild(card);
 }
 function newChip(fresh){return fresh?'<span class="newchip">🌱 學會新字 🍯×'+NEW_X+'</span>':''}
+
+/* ---------- 第三關：改錯字 ----------
+   圈詞的例句裡藏了一個錯字（注音照正確的字標）。先點出錯字，再選出正確的字 */
+function renderFix(q){
+  var x=q.x,f=q.f,fresh=isNew(q),err=false,over=false,easy=fresh&&G.mode!=='test';
+  var right=x.w.charAt(f[0]),wrongWord=x.w.split('').map(function(c,i){return i===f[0]?f[1]:c}).join('');
+  stage.innerHTML='';
+  var card=el('div','card');
+  card.appendChild(qtag(q));
+  card.appendChild(el('p','qhint fixask','這句話裡有一個寫錯的字，找出來點一下'));
+  var zs=String(x.sz||'').split(/\s+/),zi=0,k=0,at=-1,btns=[];
+  var line=el('div','sent fixs');
+  x.s.split('').forEach(function(c){
+    if(PUNC.indexOf(c)>=0){line.appendChild(el('span','punc',esc(c)));return}
+    var z=zs[zi++]||'',ch=c;
+    if(c==='＿'){ch=x.w.charAt(k);if(k===f[0]){ch=f[1];at=btns.length}k++}
+    var b=el('button','fc',zb(esc(ch),z));b.dataset.z=z;
+    var i=btns.length;b.addEventListener('click',function(){pick(i)});
+    line.appendChild(b);btns.push(b);
+  });
+  card.appendChild(line);
+  stage.appendChild(card);
+  function miss(){if(!err){err=true;if(G.mode==='test')answered(q,false)}}
+  function pick(i){
+    if(over)return;over=true;
+    btns.forEach(function(o){o.disabled=true});
+    if(i===at){sfxStroke();btns[at].classList.add('caught')}
+    else{sfxOops();btns[i].classList.add('missed');btns[at].classList.add('caught');miss()}
+    card.appendChild(el('p','fixstep',(i===at?'🔍 抓到了！':'💡 寫錯的字在這裡：「'+esc(f[1])+'」。')+'要改成哪個字？'));
+    var opts=el('div','opts '+(easy?'two':'three'));
+    shuffle([right].concat(easy?shuffle(f.slice(2)).slice(0,1):f.slice(2))).forEach(function(ch){   /* 新題只給兩個選項 */
+      var o=el('button','opt',esc(ch));
+      o.addEventListener('click',function(){
+        opts.querySelectorAll('.opt').forEach(function(b){b.disabled=true});
+        var ok1=ch===right;
+        o.className='opt '+(ok1?'right':'wrong');
+        if(!ok1){opts.querySelectorAll('.opt').forEach(function(b){if(b.textContent===right)b.className='opt right'});miss()}
+        var b2=btns[at];b2.innerHTML=zb(esc(right),b2.dataset.z);b2.classList.remove('caught');b2.classList.add('fixed');
+        done(ok1);
+      });
+      opts.appendChild(o);
+    });
+    card.appendChild(opts);
+  }
+  function done(ok1){
+    var pair='「'+esc(wrongWord)+'」→ <span class="fbw">'+zbWord(x.w,x.z)+'</span>';
+    if(G.mode==='test'){
+      if(!err){answered(q,true);sfxGood();ok(card,'改對了！'+pair)}
+      else{sfxOops();no(card,'正確是 '+pair,'少了一顆 ❤️，還有 '+Math.max(0,G.hearts)+' 顆。')}
+    }else{
+      answered(q,!err);
+      if(!err){sfxGood();addHoney((G.round?1:3)*(fresh?NEW_X:1));ok(card,(G.round?'這次對了！':'改對了！')+pair+stepChip(q)+newChip(fresh))}
+      else{sfxOops();no(card,'正確是 '+pair,'「'+esc(x.w)+'」的「'+esc(right)+'」，不是「'+esc(f[1])+'」。待會兒再練一次就記得了。')}
+    }
+    next(card);
+  }
+}
 
 /* ---------- 第二關：拼圈詞（拖拉或點選） ---------- */
 function buildDistractors(x){
@@ -2516,7 +2651,7 @@ function testIntro(){
   var card=el('div','card done');
   card.appendChild(el('div','big',cp.icon));
   card.appendChild(el('h2',null,cp.name+'（'+cpRange(cp)+'）'));
-  card.appendChild(el('p',null,'一共 '+(cp.pick+cp.build)+' 題。答錯會少一顆愛心，愛心用完就下次再來。<br>'+
+  card.appendChild(el('p',null,'一共 '+(cp.pick+cp.build+(cp.fix||0))+' 題。答錯會少一顆愛心，愛心用完就下次再來。<br>'+
     (G.replay?'你已經拿過「'+cp.cup+'」了，這次通過送 '+REPLAY_HONEY+' 🍯。<br>想要更多蜂蜜，去學新的課吧！新字答對蜂蜜 ×'+NEW_X+'！':'通過就能拿到「'+cp.cup+'」！')));
   card.appendChild(el('div','loot','<span>'+'❤️'.repeat(G.hearts)+'　'+G.hearts+' 顆愛心</span>'+(b?'<span>⭐ 複習星星多送 '+b+' 顆</span>':'')));
   card.appendChild(el('p',null,b>=3?'複習星星收集得超多，帶著滿滿的愛心出發吧！':
