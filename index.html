@@ -75,6 +75,8 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 .top{display:flex;align-items:center;gap:8px;min-height:44px}
 .back{display:none;align-items:center;gap:4px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;font-weight:700;box-shadow:var(--shadow);white-space:nowrap}
 .back.on{display:inline-flex}
+.swap{display:inline-flex;align-items:center;background:#FFD43B;color:#2b2540;border:2px solid #2b2540;border-radius:999px;padding:7px 14px;font-size:15px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:var(--shadow)}
+.swap.hide{display:none}
 .top .title{font-size:15px;font-weight:900;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top .spacer{flex:1}
 .iconbtn{background:var(--surface);border:2px solid var(--line);border-radius:999px;width:38px;height:38px;font-size:16px;box-shadow:var(--shadow);flex:none}
@@ -374,6 +376,7 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 <div class="wrap">
   <div class="top">
     <button class="back" id="back">‹ 地圖</button>
+    <a class="swap hide" id="swap" href="../chengfa-cun/" aria-label="去玩數學，積木英雄">🧱 數學 ›</a>
     <div class="title" id="toptitle"></div>
     <div class="spacer"></div>
     <div class="hearts hide" id="hearts"></div>
@@ -1931,8 +1934,24 @@ function show(v,title,back,backLabel){
   topTitle.textContent=title||'';
   backFn=back||null;backBtn.classList.toggle('on',!!back);backBtn.textContent=backLabel||'‹ 地圖';
   barwrap.classList.toggle('hide',v!=='stage');heartsEl.classList.add('hide');
+  $('#swap').classList.toggle('hide',v!=='map');   /* 只在地圖出現，答題中不會誤按跳走 */
   window.scrollTo(0,0);
 }
+
+/* ---------- 去玩數學（積木英雄，同一個網域的另一個專案） ----------
+   兩個遊戲各存各的進度。iPad 的 Safari 和每個主畫面圖示是分開存的，所以這裡讀不到數學進度時先提醒大人，免得小朋友以為進度不見了 */
+var MATH_KEY='kaimath-hero-v1';
+$('#swap').addEventListener('click',function(e){
+  var there=false;
+  try{there=!!(JSON.parse(localStorage.getItem(MATH_KEY)||'null')||{}).created}catch(_){}
+  if(there)return;
+  e.preventDefault();
+  var href=this.href,card=openModal();
+  card.appendChild(el('div','done','<div class="big">🧱</div><h2>這裡還沒有數學的進度</h2><p>如果在別的地方玩過（例如主畫面的圖示），<br>進度不會自動搬過來。請大人先看一下。</p>'));
+  var r=el('div','redo'),go=el('button','btn main','過去看看'),no=el('button','btn','先不要');
+  go.addEventListener('click',function(){location.href=href});no.addEventListener('click',closeModal);
+  r.appendChild(go);r.appendChild(no);card.appendChild(r);focusIf(no);
+});
 
 /* ---------- 地圖 ---------- */
 function setU(box){if(box)box.style.setProperty('--u',box.clientWidth/100+'px')}
