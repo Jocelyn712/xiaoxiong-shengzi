@@ -261,11 +261,12 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 .newchip{display:inline-block;margin-left:6px;background:var(--honey-soft);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:900;vertical-align:middle}
 .opts.three{grid-template-columns:repeat(3,1fr);max-width:420px;margin-left:auto;margin-right:auto}
 .fixs{gap:12px 8px}
-.fixs .fc{border:2px solid var(--line);background:var(--surface2);border-radius:12px;padding:4px 5px;font-size:1em;color:var(--ink);transition:transform .12s,background .12s}
+.fixs .fcx{padding:4px 0}
+.fixs .fc{border:3px dashed var(--honey);background:var(--surface2);border-radius:12px;padding:4px 5px;font-size:1em;color:var(--ink);transition:transform .12s,background .12s}
 .fixs .fc:disabled{cursor:default}
 .fixs .fc.caught{border-color:var(--honey);background:var(--honey-soft);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .fixs .fc.caught .zb-c{text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--honey)}
-.fixs .fc.missed{animation:shake .4s}
+.fixs .fc.missed{animation:shake .4s;border-style:solid;border-color:var(--line);opacity:.6}
 .fixs .fc.fixed{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 .fixstep{margin:14px 0 0;font-size:16px;font-weight:900;text-align:center}
 @media (max-width:420px){.fixs{font-size:26px;gap:10px 6px}}
@@ -336,6 +337,36 @@ button:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-ra
 .modal .card{width:100%;max-width:540px;max-height:calc(100dvh - 32px);overflow:auto}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+/* 小老師 */
+.teab{display:flex;align-items:center;gap:12px;margin-top:14px}
+.teaf{font-size:46px;line-height:1}
+.teas{position:relative;background:var(--accent-soft);border-radius:16px;padding:11px 16px;font-size:17px;font-weight:900}
+.teas::before{content:"";position:absolute;left:-7px;top:50%;margin-top:-7px;border:7px solid transparent;border-right-color:var(--accent-soft);border-left:0}
+.paper{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px;padding:16px 10px;border:2px solid var(--line);border-radius:14px;background:var(--surface2);font-size:46px}
+.paper.good{border-color:var(--accent);background:var(--accent-soft)}
+.pc{border:3px solid transparent;border-radius:12px;padding:5px 6px}
+.pc.caught{border-color:var(--honey);background:var(--honey-soft);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.pc.fixed{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.sent.teasent{font-size:21px;gap:7px;justify-content:center;color:var(--muted);margin:14px 0 0}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.jb{border:3px solid var(--line);background:var(--surface2);border-radius:16px;padding:18px 8px;font-size:21px;font-weight:900;color:var(--ink)}
+.jb.yes{border-color:var(--accent)}.jb.nope{border-color:var(--honey)}
+.jb:disabled{opacity:.45;cursor:default}.jb.sel:disabled{opacity:1}
+@media (max-width:420px){.paper{font-size:38px;gap:4px}}
+/* 每日孵蛋 */
+.mode.egg{width:100%}
+.mode.egg.on{border-color:var(--honey);background:linear-gradient(180deg,var(--surface),var(--honey-soft))}
+.mode.egg .ico{width:64px;height:64px;background:var(--honey-soft)}
+.mode.egg:disabled{cursor:default}
+.eggi{display:inline-block;line-height:1}
+.mode .eggi.e0{font-size:28px}.mode .eggi.e1{font-size:36px}.mode .eggi.e2{font-size:44px}
+.mode.egg.on .eggi,.eggi.wob{animation:wob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes wob{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
+.eggdots{color:var(--honey);letter-spacing:.12em;white-space:nowrap}
+.nest{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.nest i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--muted);border:1.5px dashed var(--line);background:var(--surface)}
+.nest i.on{font-size:16px;border:1.5px solid var(--honey)}
+@media (max-width:420px){.nest{max-width:136px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1581,7 +1612,7 @@ var NEW_X=2, REPLAY_HONEY=5;
 /* 每座森林有自己的城堡（考驗），各三顆愛心；big:1 是最後的大考驗。
    prize 先留空就不會顯示獎品；想好了再填，例如 prize:'兩張打電動時間兌換券'
    城堡 id 是存檔用的，不要改（二年級的 mid、final 是舊存檔就有的） */
-/* ---------- 改錯字（第三關） ----------
+/* ---------- 錯字資料（第三關小老師、第四關改錯字共用） ----------
    用圈詞的例句出題：把圈詞裡的一個生字換成容易寫錯的字，先點出錯字，再選出正確的字。
    '課 id:圈詞':[錯字在圈詞裡的位置（從 0 算）, 錯字, 另外兩個選項]
    錯字和選項都挑過：換進去不會變成別的真詞（例如不用「白手」「大家」「拖鞋」）。
@@ -1596,7 +1627,7 @@ var FIX={
 '3:模樣':[1,'洋','羊','楊'],'3:美麗':[0,'羊','差','姜'],
 '4:運動會':[0,'軍','渾','韻'],'4:熱鬧':[0,'熟','勢','執'],'4:大會舞':[2,'無','午','武'],'4:笑容':[1,'溶','客','蓉'],'4:跑步':[1,'少','涉','布'],'4:比賽':[1,'塞','寒','賓'],
 '4:汗水':[0,'旱','肝','杆'],'4:協力':[0,'斜','脅','鞋'],'4:拔河':[1,'何','荷','可'],'4:力氣':[1,'汽','器','乞'],'4:最後':[0,'取','罪','嘴'],
-'5:家鄉':[1,'香','響','卿'],'5:越南':[1,'男','楠','喃'],'5:暑假':[0,'署','薯','者'],'5:碗公':[0,'腕','婉','豌'],'5:划船':[0,'畫','化','滑'],'5:轉動':[0,'專','磚','輛'],
+'5:家鄉':[1,'香','響','卿'],'5:越南':[1,'男','楠','喃'],'5:暑假':[0,'署','薯','者'],'5:碗公':[0,'腕','婉','豌'],'5:划船':[0,'化','畫','滑'],'5:轉動':[0,'專','磚','輛'],
 '5:一邊':[1,'逼','編','扁'],'5:叫好':[0,'糾','吼','加'],'5:原本':[0,'源','願','厚'],'5:近海':[0,'進','斤','折'],'5:捕魚':[0,'補','浦','哺'],'5:活動':[0,'話','括','舌'],
 '5:認識':[1,'職','織','說'],
 '6:小鎮':[1,'陣','真','慎'],'6:因此':[0,'困','固','回'],'6:走進':[1,'准','淮','推'],'6:金黃色':[2,'巴','包','邑'],'6:可愛':[1,'受','憂','曖'],'6:風乾':[1,'幹','趕','肝'],
@@ -1686,6 +1717,10 @@ var HATS=[['🎀','蝴蝶結',600],['🧢','棒球帽',800],['👒','草帽',100
 var PARK=[['🌻','向日葵花田',600,12,10],['⛲','噴水池',1000,88,10],['🎠','旋轉木馬',1600,32,11],['🏡','小木屋',2000,68,11],
   ['🌈','彩虹',2400,50,25],['🎡','摩天輪',3000,18,25],['🎢','雲霄飛車',4000,82,25]];
 var PARK_H=34;   /* 空地的高度（地圖單位） */
+/* 每日孵蛋：一天一份小任務，大部分是會的字，夾幾題還沒學會的。做完蛋長大一點，滿 EGG_DAYS 次孵出一位神祕朋友。
+   中間隔幾天都不歸零。神祕朋友只能孵，蜂蜜買不到（不要和 FRIENDS 重複） */
+var DAILY_KNOWN=7,DAILY_NEW=3,EGG_DAYS=3,EGG_HONEY=60;
+var PALS=[['🦖','小暴龍'],['🦕','長頸龍'],['🐳','鯨魚'],['🐬','海豚'],['🐙','章魚'],['🦚','孔雀'],['🦩','紅鶴'],['🦜','鸚鵡'],['🦒','長頸鹿'],['🦓','斑馬']];
 var CN=['零','一','二','三','四','五','六','七','八','九','十','十一','十二'];
 
 /* ---------- 小工具 ---------- */
@@ -1744,15 +1779,16 @@ LESSONS.forEach(function(L){
   BYID[L.id]=L;
   L.chars.forEach(function(x){var k=L.id+':'+x.c;ITEMS[k]={key:k,L:L,x:x,type:'pick'}});
   L.words.forEach(function(x){var k=L.id+':'+x.w;ITEMS[k]={key:k,L:L,x:x,type:'build'}});
-  L.fixes=[];
+  L.fixes=[];L.teas=[];
   L.words.forEach(function(x){var f=FIX[L.id+':'+x.w];if(!f)return;
-    var k=L.id+':fix:'+x.w;ITEMS[k]={key:k,L:L,x:x,f:f,type:'fix'};L.fixes.push(ITEMS[k])});
+    var k=L.id+':fix:'+x.w;ITEMS[k]={key:k,L:L,x:x,f:f,type:'fix'};L.fixes.push(ITEMS[k]);
+    k=L.id+':tea:'+x.w;ITEMS[k]={key:k,L:L,x:x,f:f,type:'tea'};L.teas.push(ITEMS[k])});   /* 小老師：同一份錯字資料，改成幫小熊改作業 */
 });
-var MODE_NAME={pick:'第一關　找字',build:'第二關　拼圈詞',fix:'第三關　改錯字'};
+var MODE_NAME={pick:'第一關　找字',build:'第二關　拼圈詞',tea:'第三關　小老師',fix:'第四關　改錯字',daily:'🥚 每日孵蛋'};
 
 /* ---------- 存檔 ---------- */
 var KEY='xiaoxiong-v1';
-function blankSave(){return{honey:0,muted:false,L:{},weak:{},cups:{},friends:[],walker:'🐻',hats:[],hat:'',park:[],forest:'g2',recent:{},seen:{},lastBackup:''}}
+function blankSave(){return{honey:0,muted:false,L:{},weak:{},cups:{},friends:[],walker:'🐻',hats:[],hat:'',park:[],pals:[],egg:{n:0,last:''},forest:'g2',recent:{},seen:{},lastBackup:''}}
 /* 只留商店裡真的有的東西，也去掉重複 */
 function known(list,a){return Array.isArray(a)?a.filter(function(e,i){return a.indexOf(e)===i&&list.some(function(f){return f[0]===e})}):[]}
 /* 把任何來源（瀏覽器存檔、貼上的存檔碼）的資料清洗成一份合法存檔：壞的欄位直接丟掉，不會讓遊戲壞掉 */
@@ -1766,7 +1802,9 @@ function applySave(p){
   if(p.weak&&typeof p.weak==='object')s.weak=p.weak;
   if(p.cups&&typeof p.cups==='object')s.cups=p.cups;
   if(Array.isArray(p.friends))s.friends=p.friends.filter(function(e){return FRIENDS.some(function(f){return f[0]===e})});
-  if(s.friends.indexOf(p.walker)>=0)s.walker=p.walker;
+  s.pals=known(PALS,p.pals);
+  if(p.egg&&typeof p.egg==='object')s.egg={n:Math.min(EGG_DAYS-1,Math.max(0,p.egg.n|0)),last:typeof p.egg.last==='string'?p.egg.last:''};
+  if(s.friends.indexOf(p.walker)>=0||s.pals.indexOf(p.walker)>=0)s.walker=p.walker;
   s.hats=known(HATS,p.hats);if(s.hats.indexOf(p.hat)>=0)s.hat=p.hat;
   s.park=known(PARK,p.park);
   if(FORESTS.some(function(F){return F.id===p.forest}))s.forest=p.forest;
@@ -1804,7 +1842,7 @@ function readCode(text){
 }
 function saveSummary(s){
   var done=LESSONS.filter(function(L){return s.L[L.id]&&s.L[L.id].done}).length;
-  return{honey:s.honey,friends:s.friends.length,items:s.hats.length+s.park.length,done:done,cups:Object.keys(s.cups).filter(function(k){return s.cups[k]}).length};
+  return{honey:s.honey,friends:s.friends.length+s.pals.length,items:s.hats.length+s.park.length,done:done,cups:Object.keys(s.cups).filter(function(k){return s.cups[k]}).length};
 }
 function walkerHTML(){return save.walker+(save.hat?'<i class="hat">'+save.hat+'</i>':'')}
 function LS(id){var s=save.L[id];if(!s)s=save.L[id]={pos:1,pending:0,done:false,ok:{},stars:0,last:''};return s}
@@ -1979,6 +2017,19 @@ function worldMap(F){
   return card;
 }
 
+/* ---------- 每日孵蛋 ---------- */
+function eggReady(){return save.egg.last!==today()}
+function eggDots(n){return '<span class="eggdots" aria-label="'+n+' / '+EGG_DAYS+'">'+'●'.repeat(n)+'○'.repeat(EGG_DAYS-n)+'</span>'}
+function eggCard(){
+  var on=eggReady(),n=save.egg.n,left=EGG_DAYS-n,all=save.pals.length>=PALS.length,tot=DAILY_KNOWN+DAILY_NEW;
+  var b=el('button','mode egg'+(on?' on':''),'<span class="ico"><span class="eggi e'+n+'">🥚</span></span><span class="d"><span class="t">'+
+    (on?'每日孵蛋':'蛋今天吃飽了')+'　'+eggDots(n)+'</span>'+
+    (on?'今天的 '+tot+' 題，大部分是你會的。<br>再照顧 '+left+' 次'+(all?'，蛋裡有一大罐蜂蜜！':'，神祕朋友就出來了！'):'明天再來照顧它。再 '+left+' 次就會孵出來！')+
+    '<span class="nest">'+PALS.map(function(f){return save.pals.indexOf(f[0])>=0?'<i class="on">'+f[0]+'</i>':'<i>?</i>'}).join('')+'</span></span>'+(on?'<span class="go">›</span>':''));
+  if(on)b.addEventListener('click',function(){startQuiz('daily')});else b.disabled=true;
+  return b;
+}
+
 function goMap(){
   show('map');
   var F=forest();
@@ -1997,6 +2048,7 @@ function goMap(){
     '<span class="ver">'+F.ver+'</span>'+
     '<h1>小熊的生字森林</h1>'+
     '<p>'+F.intro+'</p>'));
+  mapEl.appendChild(eggCard());
   mapEl.appendChild(worldMap(F));
 
   var shopB=el('button','mode','<span class="ico">🍯</span><span class="d"><span class="t">蜂蜜商店</span>邀請森林朋友、買裝扮、蓋遊樂園<br>朋友 '+save.friends.length+' / '+FRIENDS.length+'　裝扮 '+save.hats.length+' / '+HATS.length+'　遊樂園 '+save.park.length+' / '+PARK.length+'</span><span class="go">›</span>');
@@ -2058,8 +2110,8 @@ function goBoard(L){
   boardEl.appendChild(card);
 
   var modes=el('div','modes');
-  [['pick','🔍','第一關　找字','看注音，挑出正確的字'],['build','🧩','第二關　拼圈詞','把字塊拖進格子，拼成圈詞'],['fix','✏️','第三關　改錯字','找出句子裡寫錯的字，改成對的']].forEach(function(m){
-    if(m[0]==='fix'&&!L.fixes.length)return;
+  [['pick','🔍','第一關　找字','看注音，挑出正確的字'],['build','🧩','第二關　拼圈詞','把字塊拖進格子，拼成圈詞'],['tea','🐻','第三關　小老師','小熊寫的作業對不對？幫牠改一改'],['fix','✏️','第四關　改錯字','找出句子裡寫錯的字，改成對的']].forEach(function(m){
+    if((m[0]==='fix'||m[0]==='tea')&&!L.fixes.length)return;
     var b=el('button','mode','<span class="ico">'+m[1]+'</span><span class="d"><span class="t">'+m[2]+'</span>'+m[3]+'</span><span class="go">›</span>');
     b.addEventListener('click',function(){startQuiz(m[0],L)});
     modes.appendChild(b);
@@ -2231,7 +2283,7 @@ function lessonClear(L){
 /* ---------- 出題 ---------- */
 function lessonSet(L,type){
   var st=LS(L.id);
-  var items=type==='fix'?L.fixes:(type==='pick'?L.chars.map(function(x){return ITEMS[L.id+':'+x.c]}):L.words.map(function(x){return ITEMS[L.id+':'+x.w]}));
+  var items=type==='fix'?L.fixes:type==='tea'?L.teas:(type==='pick'?L.chars.map(function(x){return ITEMS[L.id+':'+x.c]}):L.words.map(function(x){return ITEMS[L.id+':'+x.w]}));
   /* 還沒答對過的先出，所有題目輪流出現 */
   return shuffle(items).sort(function(a,b){return (st.ok[a.key]|0)-(st.ok[b.key]|0)}).slice(0,PER_ROUND);
 }
@@ -2240,6 +2292,31 @@ function lessonSet(L,type){
    - 上一次考過的題目排到最後才抽，連續挑戰時不會一直看到同一批題目
    - 同一個字、同一個詞一場只出現一次（例如找字考了「口渴」的「渴」，拼圈詞就不再拼「口渴」） */
 function itemWord(q){return q.type==='pick'?q.x.w.replace('＿',q.x.c):q.x.w}
+/* 每日孵蛋出題：會的字先從現在這座森林找，不夠再找另一座；新字從第一個還沒過關的課拿，先找字、再拼圈詞。
+   改錯字比較難，不放進來。排法是兩題會的、一題新的，最後一題一定是會的 */
+function dailySet(F){
+  var usedC={},usedW={},known1=[],fresh=[],tot=DAILY_KNOWN+DAILY_NEW;
+  function take(list,to,n){list.forEach(function(q){
+    if(to.length>=n||(q.type==='pick'&&usedC[q.x.c])||usedW[itemWord(q)])return;
+    if(q.type==='pick')usedC[q.x.c]=1;usedW[itemWord(q)]=1;to.push(q)})}
+  function okd(q){return !!LS(q.L.id).ok[q.key]}
+  var all=Object.keys(ITEMS).map(function(k){return ITEMS[k]}).filter(function(q){return q.type!=='fix'});
+  var here=all.filter(function(q){return q.L.F===F}),away=all.filter(function(q){return q.L.F!==F});
+  var unseen=here.filter(function(q){return q.type!=='tea'&&!okd(q)});
+  var order=F.lessons.filter(function(L){return !LS(L.id).done}).concat(F.lessons.filter(function(L){return LS(L.id).done}));
+  var news=[];
+  order.forEach(function(L){['pick','build'].forEach(function(t){
+    news=news.concat(shuffle(unseen.filter(function(q){return q.L===L&&q.type===t})))})});
+  news=news.concat(shuffle(here.filter(function(q){return okd(q)&&save.weak[q.key]})));   /* 都學過了就拿還不熟的 */
+  take(news,fresh,DAILY_NEW);
+  function sure(q){return okd(q)&&!save.weak[q.key]}
+  take(shuffle(here.filter(sure)),known1,tot-fresh.length);
+  take(shuffle(away.filter(sure)),known1,tot-fresh.length);
+  if(known1.length+fresh.length<tot)take(news,fresh,tot-known1.length);   /* 剛開始玩，會的字還不夠多 */
+  var out=[],a=known1.slice(),b=fresh.slice();
+  while(a.length||b.length){out=out.concat(a.splice(0,2));if(b.length)out.push(b.shift())}
+  return out;
+}
 function testSet(cp){
   var recent={};(save.recent[cp.id]||[]).forEach(function(k){recent[k]=1});
   var usedC={},usedW={},out=[];
@@ -2263,11 +2340,12 @@ function startQuiz(mode,L,cp){
   G={mode:mode,L:L||null,cp:cp||null,qs:[],i:0,gain:0,steps:0,retry:[],round:0,missed:{},hearts:HEARTS,right:0,firstMiss:0};
   if(mode==='test')G.replay=!!save.cups[cp.id];   /* 已經拿過這座城堡的獎盃 */
   if(mode==='test'){G.hearts=G.maxHearts=HEARTS+bonusHearts(cp);G.intro=true}
+  else if(mode==='daily')G.walk={};
   else{G.review=LS(L.id).done;G.weedy=stale(L)}
   var title=mode==='test'?cp.icon+' '+cp.name:MODE_NAME[mode];
-  show('stage',title,mode==='test'?goMap:function(){goBoard(L)},mode==='test'?'‹ 地圖':'‹ 小路');
+  show('stage',title,L?function(){goBoard(L)}:goMap,L?'‹ 小路':'‹ 地圖');
   G.mode=mode;
-  G.qs=mode==='test'?testSet(cp):lessonSet(L,mode);
+  G.qs=mode==='test'?testSet(cp):mode==='daily'?dailySet(forest()):lessonSet(L,mode);
   if(mode==='test'){heartsEl.classList.remove('hide');renderHearts(false)}
   setBar();render();
 }
@@ -2285,11 +2363,11 @@ function render(){
     if(G.i>=G.qs.length)return testWin();
   }else if(G.i>=G.qs.length){
     if(G.retry.length&&G.round<MAXROUND)return roundBreak();
-    return finish();
+    return G.mode==='daily'?dailyDone():finish();
   }
   var q=G.qs[G.i];
-  if(q.type!=='fix'&&isNew(q)&&!save.seen[q.key]&&!noCard(q.L)){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
-  if(q.type==='pick')renderPick(q);else if(q.type==='fix')renderFix(q);else renderBuild(q);
+  if((q.type==='pick'||q.type==='build')&&isNew(q)&&!save.seen[q.key]&&!noCard(q.L)){save.seen[q.key]=1;persist();return renderLearn(q)}   /* 新字卡只在第一次遇到時跳一次 */
+  if(q.type==='pick')renderPick(q);else if(q.type==='fix')renderFix(q);else if(q.type==='tea')renderTea(q);else renderBuild(q);
 }
 
 /* ---------- 新字卡：還沒答對過的字詞，先看、先聽，再作答 ---------- */
@@ -2354,7 +2432,7 @@ function roundBreak(){
 function qtag(q){
   var n='第 '+(G.i+1)+' / '+G.qs.length+' 題';
   if(G.mode==='test')return el('span','qtag final',G.cp.icon+' '+G.cp.name+'　'+lname(q.L)+'　'+n);
-  return el('span','qtag',(G.round?'🔁 複習　':'')+(isNew(q)?'🌱 ':'')+(q.type==='fix'?'改錯字':q.type==='build'?'圈詞':q.x.read?'認讀字':'生字')+'　'+n);
+  return el('span','qtag',(G.round?'🔁 複習　':'')+(isNew(q)?'🌱 ':'')+(G.mode==='daily'?lname(q.L)+'　':'')+(q.type==='fix'?'改錯字':q.type==='tea'?'小老師':q.type==='build'?'圈詞':q.x.read?'認讀字':'生字')+'　'+n);
 }
 function stepChip(q){return G.mode!=='test'&&!LS(q.L.id).done?'<span class="stepchip">🐾 +1 步</span>':''}
 
@@ -2369,7 +2447,7 @@ function answered(q,right){
   if(right){
     st.ok[q.key]=(st.ok[q.key]|0)+1;
     if(!G.round)delete save.weak[q.key];
-    if(!st.done){st.pending++;G.steps++}
+    if(!st.done){st.pending++;G.steps++;if(G.walk)G.walk[q.L.id]=(G.walk[q.L.id]|0)+1}
   }else{
     if(!G.round)G.firstMiss++;
     G.missed[q.key]=1;save.weak[q.key]=1;
@@ -2424,23 +2502,28 @@ function renderPick(q){
   },fresh);
   stage.appendChild(card);
 }
-function newChip(fresh){return fresh?'<span class="newchip">🌱 學會新字 🍯×'+NEW_X+'</span>':''}
+function newChip(fresh,txt){return fresh?'<span class="newchip">🌱 '+(txt||'學會新字')+' 🍯×'+NEW_X+'</span>':''}
 
-/* ---------- 第三關：改錯字 ----------
-   圈詞的例句裡藏了一個錯字（注音照正確的字標）。先點出錯字，再選出正確的字 */
+/* ---------- 第四關：改錯字 ----------
+   圈詞的例句裡藏了一個錯字（注音照正確的字標）。先點出錯字，再選出正確的字。
+   只有圈詞那幾格（黃框）可以點，不用整句找。平常練習點錯格子不算錯，會請小朋友看注音再找；考驗點錯才扣愛心。
+   同一題答對 FIX_EASY 次以前只給兩個選項 */
+var FIX_EASY=2;
 function renderFix(q){
-  var x=q.x,f=q.f,fresh=isNew(q),err=false,over=false,easy=fresh&&G.mode!=='test';
+  var x=q.x,f=q.f,fresh=isNew(q),err=false,over=false,easy=G.mode!=='test'&&(LS(q.L.id).ok[q.key]|0)<FIX_EASY;
   var right=x.w.charAt(f[0]),wrongWord=x.w.split('').map(function(c,i){return i===f[0]?f[1]:c}).join('');
   stage.innerHTML='';
   var card=el('div','card');
   card.appendChild(qtag(q));
-  card.appendChild(el('p','qhint fixask','這句話裡有一個寫錯的字，找出來點一下'));
+  var ask=el('p','qhint fixask','黃框裡有一個字寫錯了，看看注音，把它點出來');
+  card.appendChild(ask);
   var zs=String(x.sz||'').split(/\s+/),zi=0,k=0,at=-1,btns=[];
   var line=el('div','sent fixs');
   x.s.split('').forEach(function(c){
     if(PUNC.indexOf(c)>=0){line.appendChild(el('span','punc',esc(c)));return}
     var z=zs[zi++]||'',ch=c;
-    if(c==='＿'){ch=x.w.charAt(k);if(k===f[0]){ch=f[1];at=btns.length}k++}
+    if(c!=='＿'){line.appendChild(el('span','fcx',zb(esc(c),z)));return}
+    ch=x.w.charAt(k);if(k===f[0]){ch=f[1];at=btns.length}k++;
     var b=el('button','fc',zb(esc(ch),z));b.dataset.z=z;
     var i=btns.length;b.addEventListener('click',function(){pick(i)});
     line.appendChild(b);btns.push(b);
@@ -2449,7 +2532,12 @@ function renderFix(q){
   stage.appendChild(card);
   function miss(){if(!err){err=true;if(G.mode==='test')answered(q,false)}}
   function pick(i){
-    if(over)return;over=true;
+    if(over)return;
+    if(i!==at&&G.mode!=='test'){   /* 練習時點錯格子：不算錯，再找一次 */
+      sfxOops();btns[i].disabled=true;btns[i].classList.add('missed');
+      ask.innerHTML='<b>這個字沒有寫錯喔。</b>念念看注音，再找找看';return;
+    }
+    over=true;
     btns.forEach(function(o){o.disabled=true});
     if(i===at){sfxStroke();btns[at].classList.add('caught')}
     else{sfxOops();btns[i].classList.add('missed');btns[at].classList.add('caught');miss()}
@@ -2476,9 +2564,68 @@ function renderFix(q){
       else{sfxOops();no(card,'正確是 '+pair,'少了一顆 ❤️，還有 '+Math.max(0,G.hearts)+' 顆。')}
     }else{
       answered(q,!err);
-      if(!err){sfxGood();addHoney((G.round?1:3)*(fresh?NEW_X:1));ok(card,(G.round?'這次對了！':'改對了！')+pair+stepChip(q)+newChip(fresh))}
+      if(!err){sfxGood();addHoney((G.round?1:3)*(fresh?NEW_X:1));ok(card,(G.round?'這次對了！':'改對了！')+pair+stepChip(q)+newChip(fresh,'第一次改對'))}
       else{sfxOops();no(card,'正確是 '+pair,'「'+esc(x.w)+'」的「'+esc(right)+'」，不是「'+esc(f[1])+'」。待會兒再練一次就記得了。')}
     }
+    next(card);
+  }
+}
+
+/* ---------- 第三關：小老師 ----------
+   小熊寫圈詞，有時寫對、有時寫錯（用 FIX 的錯字）。小朋友當老師判斷對不對，寫錯的再教小熊改。
+   寫錯的是小熊，不是小朋友；每次出現時重新決定寫對還是寫錯，不能背答案 */
+var TEA_WRONG=.6;   /* 小熊寫錯的機率 */
+function renderTea(q){
+  var x=q.x,f=q.f,fresh=isNew(q),bad=Math.random()<TEA_WRONG,right=x.w.charAt(f[0]),zs=x.z.split(/\s+/);
+  stage.innerHTML='';
+  var card=el('div','card');
+  card.appendChild(qtag(q));
+  card.appendChild(el('div','teab','<span class="teaf">🐻</span><span class="teas">老師，我這樣寫對嗎？</span>'));
+  var paper=el('div','paper');
+  paper.innerHTML=x.w.split('').map(function(c,i){
+    return '<span class="pc'+(i===f[0]?' at':'')+'">'+zb(esc(bad&&i===f[0]?f[1]:c),zs[i]||'')+'</span>'}).join('');
+  card.appendChild(paper);
+  var s=sentence(x);s.classList.add('teasent');card.appendChild(s);
+  var row=el('div','judge'),yes=el('button','jb yes','✓ 寫對了'),nob=el('button','jb nope','✗ 寫錯了');
+  yes.addEventListener('click',function(){judge(true)});nob.addEventListener('click',function(){judge(false)});
+  row.appendChild(yes);row.appendChild(nob);card.appendChild(row);
+  stage.appendChild(card);
+  function say(t){$('.teas',card).textContent=t}
+  function mark(cls){var a=$('.pc.at',paper);a.classList.remove('caught');a.classList.add(cls)}
+  function mend(){$('.pc.at',paper).innerHTML=zb(esc(right),zs[f[0]]||'')}
+  function judge(saidOk){
+    yes.disabled=nob.disabled=true;
+    (saidOk?yes:nob).classList.add('sel');
+    if(!bad){
+      if(saidOk){paper.classList.add('good');say('耶，我寫對了！謝謝老師！')}
+      else say('咦，這個我好像寫對了…');
+      return done(saidOk);
+    }
+    mark('caught');
+    if(saidOk){say('啊，原來我寫錯了！');mend();mark('fixed');return done(false)}
+    sfxStroke();say('那應該寫哪個字呢？教教我！');
+    row.remove();
+    var opts=el('div','opts two');
+    shuffle([right].concat(shuffle(f.slice(2)).slice(0,1))).forEach(function(ch){
+      var o=el('button','opt',esc(ch));
+      o.addEventListener('click',function(){
+        opts.querySelectorAll('.opt').forEach(function(b){b.disabled=true});
+        var ok1=ch===right;o.className='opt '+(ok1?'right':'wrong');
+        if(!ok1)opts.querySelectorAll('.opt').forEach(function(b){if(b.textContent===right)b.className='opt right'});
+        mend();mark('fixed');say(ok1?'我學會了！謝謝老師！':'原來是這個字，我記住了！');
+        done(ok1);
+      });
+      opts.appendChild(o);
+    });
+    card.appendChild(opts);
+  }
+  function done(good){
+    var wh='<span class="fbw">'+zbWord(x.w,x.z)+'</span>';
+    answered(q,good);
+    if(good){sfxGood();addHoney((G.round?1:2)*(fresh?NEW_X:1));
+      ok(card,(bad?'教得真好！':'看得真仔細！')+wh+stepChip(q)+newChip(fresh,'第一次教會小熊'))}
+    else{sfxOops();
+      no(card,(bad?'正確是 ':'小熊這次寫對了 ')+wh,(bad?'小熊把「'+esc(right)+'」寫成「'+esc(f[1])+'」了。':'')+'待會兒再幫小熊看一次。')}
     next(card);
   }
 }
@@ -2645,6 +2792,47 @@ function finish(){
   sfxDone();focusIf(walkB);
 }
 
+/* 每日孵蛋做完：蛋長大一次（一天只算一次），滿了就孵出來。先存檔再演出，中途關掉也不會不見 */
+function dailyDone(){
+  bar.style.width='100%';
+  var E=save.egg,pal=null,hatch=false,grew=eggReady();
+  if(grew){
+    E.n++;E.last=today();
+    if(E.n>=EGG_DAYS){
+      E.n=0;hatch=true;
+      pal=shuffle(PALS.filter(function(f){return save.pals.indexOf(f[0])<0}))[0]||null;
+      if(pal)save.pals.push(pal[0]);else addHoney(EGG_HONEY);
+    }
+    persist();
+  }
+  var walks=Object.keys(G.walk).map(function(id){return '<span>🐾 '+lname(BYID[id])+' +'+G.walk[id]+' 步</span>'}).join('');
+  stage.innerHTML='';
+  var card=el('div','card done');
+  card.appendChild(el('div','big','<span class="eggi e'+(hatch?EGG_DAYS-1:E.n)+' wob">🥚</span>'));
+  card.appendChild(el('h2',null,hatch?'蛋殼裂開了…':'蛋長大了一點！'));
+  if(!hatch)card.appendChild(el('p',null,eggDots(E.n)+'<br>再照顧 '+(EGG_DAYS-E.n)+' 次就會孵出來。<br>隔幾天再來也沒關係，蛋會等你。'));
+  card.appendChild(el('div','gain','+'+G.gain+' 🍯'));
+  if(walks)card.appendChild(el('div','loot',walks));
+  var mb=missBox('已經在剛剛的複習輪練過了，寫作業時再留意一下就好。');if(mb)card.appendChild(mb);
+  var r=el('div','redo'),go=el('button','btn main','回地圖');
+  go.addEventListener('click',goMap);r.appendChild(go);card.appendChild(r);
+  stage.appendChild(card);sfxDone();focusIf(go);
+  if(hatch)setTimeout(function(){eggHatch(pal)},900);
+}
+function eggHatch(pal){
+  var card=openModal();card.classList.add('cele','open');
+  card.appendChild(el('div','rays'));
+  var box=el('div','done','<div class="bigbadge">'+(pal?pal[0]:'🍯')+'</div>'+
+    (pal?'<p class="getline">✦ 神祕朋友 ✦</p><h2>'+pal[1]+'孵出來了！</h2><p>神祕朋友 <b>'+save.pals.length+' / '+PALS.length+'</b><br>要不要換牠陪你走小路？</p>':
+      '<p class="getline">✦ 蛋裡是 ✦</p><h2>一大罐蜂蜜 +'+EGG_HONEY+' 🍯</h2><p>神祕朋友已經全部孵出來了，你好厲害！</p>'));
+  var r=el('div','redo'),a=el('button','btn gold',pal?'好，換牠！':'太棒了！');
+  a.addEventListener('click',function(){if(pal){save.walker=pal[0];persist()}closeModal();goMap()});
+  r.appendChild(a);
+  if(pal){var n=el('button','btn','先不要');n.addEventListener('click',function(){closeModal();goMap()});r.appendChild(n)}
+  box.appendChild(r);card.appendChild(box);
+  sfxFanfare();confetti(170);setTimeout(function(){confetti(130)},550);focusIf(a);
+}
+
 function testIntro(){
   var cp=G.cp,b=bonusHearts(cp),stars=cpStars(cp),per=cp.lessons.length;
   stage.innerHTML='';
@@ -2747,6 +2935,19 @@ function goShop(){
         r.appendChild(yes);r.appendChild(no);card.appendChild(r);focusIf(yes);
       },0);
     });
+    c.appendChild(b);grid.appendChild(c);
+  });
+  shopEl.appendChild(grid);
+
+  /* 神祕朋友：只能孵，不能買 */
+  shopEl.appendChild(el('h2','shoph','🥚 神祕朋友'));
+  shopEl.appendChild(el('p','shopsub','蜂蜜買不到，做「每日孵蛋」才會遇到。'));
+  grid=el('div','shopgrid');
+  PALS.forEach(function(f){
+    var e=f[0],own=save.pals.indexOf(e)>=0,using=save.walker===e;
+    var c=own?ware(e,f[1],using?'using':''):ware('🥚','？？？','locked'),b=el('button','btn'+(own&&!using?' main':''));
+    b.textContent=!own?'還沒孵出來':using?'陪你冒險中 ✓':'換牠走小路';
+    if(own&&!using)b.addEventListener('click',function(){save.walker=e;persist();sfxGood();goShop()});else b.disabled=true;
     c.appendChild(b);grid.appendChild(c);
   });
   shopEl.appendChild(grid);
